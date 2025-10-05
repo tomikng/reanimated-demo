@@ -1,20 +1,51 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, TouchableOpacity } from 'react-native';
+import { useState } from 'react';
+import Animated from 'react-native-reanimated';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 
 export default function CSSTransition() {
-  // TODO: Implement CSS Transition examples
-  // - Smooth property transitions
-  // - withTiming for CSS-like transitions
-  // - Duration and easing curves
-  // - Example: Hover/press state transitions
-  // - Example: Smooth color changes
-  // - Example: Size and position transitions
+  const [isToggled, setIsToggled] = useState(false);
 
   return (
     <ThemedView style={styles.container}>
-      <View style={styles.placeholder}>
-        <ThemedText style={styles.todoText}>TODO: Add examples here</ThemedText>
+      <TouchableOpacity 
+        style={styles.button} 
+        onPress={() => setIsToggled(!isToggled)}
+      >
+        <ThemedText style={styles.buttonText}>Toggle</ThemedText>
+      </TouchableOpacity>
+
+      <View style={styles.section}>
+        <ThemedText style={styles.label}>Without Transition</ThemedText>
+        <Animated.View
+          style={[
+            styles.box,
+            {
+              width: isToggled ? 240 : 120,
+              backgroundColor: isToggled ? '#FF3B30' : '#007AFF',
+            },
+          ]}
+        >
+          <ThemedText style={styles.boxText}>Box</ThemedText>
+        </Animated.View>
+      </View>
+
+      <View style={styles.section}>
+        <ThemedText style={styles.label}>With CSS Transition</ThemedText>
+        <Animated.View
+          style={[
+            styles.box,
+            {
+              width: isToggled ? 240 : 120,
+              backgroundColor: isToggled ? '#FF3B30' : '#007AFF',
+              transitionProperty: ['width','backgroundColor'],
+              transitionDuration: '300ms',
+            },
+          ]}
+        >
+          <ThemedText style={styles.boxText}>Box</ThemedText>
+        </Animated.View>
       </View>
     </ThemedView>
   );
@@ -25,14 +56,35 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 20,
   },
-  placeholder: {
-    flex: 1,
-    justifyContent: 'center',
+  button: {
+    backgroundColor: '#007AFF',
+    padding: 12,
+    borderRadius: 8,
     alignItems: 'center',
-    gap: 16,
+    marginBottom: 30,
   },
-  todoText: {
+  buttonText: {
+    color: '#FFFFFF',
     fontSize: 16,
-    opacity: 0.6,
+    fontWeight: '600',
+  },
+  section: {
+    marginBottom: 30,
+  },
+  label: {
+    fontSize: 18,
+    fontWeight: '600',
+    marginBottom: 12,
+  },
+  box: {
+    height: 80,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  boxText: {
+    fontSize: 16,
+    color: '#FFFFFF',
+    fontWeight: '600',
   },
 });
