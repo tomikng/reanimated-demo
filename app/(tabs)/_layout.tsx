@@ -21,7 +21,7 @@ export default function TabLayout() {
         },
       }}>
       <Tabs.Screen
-        name="index"
+        name="layout-transition"
         options={{
           title: 'Layout',
           headerTitle: 'Layout Transition',
