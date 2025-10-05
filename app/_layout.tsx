@@ -25,6 +25,22 @@ export default function RootLayout() {
           name="layout-transitions" 
           options={{ title: 'Layout Transitions', headerShown: true }} 
         />
+        <Stack.Screen 
+          name="fade-animation" 
+          options={{ title: 'FadeIn / FadeOut', headerShown: true }} 
+        />
+        <Stack.Screen 
+          name="slide-animation" 
+          options={{ title: 'SlideIn / SlideOut', headerShown: true }} 
+        />
+        <Stack.Screen 
+          name="zoom-animation" 
+          options={{ title: 'ZoomIn / ZoomOut', headerShown: true }} 
+        />
+        <Stack.Screen 
+          name="bounce-animation" 
+          options={{ title: 'BounceIn / BounceOut', headerShown: true }} 
+        />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>
