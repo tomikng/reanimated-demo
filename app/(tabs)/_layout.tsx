@@ -2,9 +2,9 @@ import { Tabs } from 'expo-router';
 import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Text } from 'react-native';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
@@ -13,21 +13,43 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
+        headerShown: true,
         tabBarButton: HapticTab,
+        tabBarStyle: {
+          height: 60,
+          paddingBottom: 8,
+        },
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Layout',
+          headerTitle: 'Layout Transition',
+          tabBarIcon: ({ color }) => <Text style={{ fontSize: 24 }}>📐</Text>,
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="shared-values"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Shared',
+          headerTitle: 'Shared Values',
+          tabBarIcon: ({ color }) => <Text style={{ fontSize: 24 }}>🔗</Text>,
+        }}
+      />
+      <Tabs.Screen
+        name="css-animations"
+        options={{
+          title: 'CSS Anim',
+          headerTitle: 'CSS Animations',
+          tabBarIcon: ({ color }) => <Text style={{ fontSize: 24 }}>🎨</Text>,
+        }}
+      />
+      <Tabs.Screen
+        name="css-transition"
+        options={{
+          title: 'CSS Trans',
+          headerTitle: 'CSS Transition',
+          tabBarIcon: ({ color }) => <Text style={{ fontSize: 24 }}>✨</Text>,
         }}
       />
     </Tabs>
