@@ -11,6 +11,7 @@ import Animated, {
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 
+// CSS-like keyframes
 const pulse = {
   "0%": { scale: 1, opacity: 1 },
   "50%": { scale: 1.5, opacity: 0.7 },
@@ -73,5 +74,6 @@ const styles = StyleSheet.create({
     width: 100,
     height: 100,
     borderRadius: 50,
+    backgroundColor: '#007AFF',
   },
 });
