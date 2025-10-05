@@ -5,17 +5,16 @@ import Animated, {
   useAnimatedStyle, 
   withTiming, 
   withRepeat,
+  withSequence,
   Easing
 } from 'react-native-reanimated';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 
-const march = {
-  "0%": { transform: [{ translateX: 0 }, { rotateZ: '0deg' }], backgroundColor: '#007AFF' },
-  "25%": { transform: [{ translateX: 75 }, { rotateZ: '90deg' }], backgroundColor: '#34C759' },
-  "50%": { transform: [{ translateX: 150 }, { rotateZ: '180deg' }], backgroundColor: '#FF9500' },
-  "75%": { transform: [{ translateX: 225 }, { rotateZ: '270deg' }], backgroundColor: '#FF3B30' },
-  "100%": { transform: [{ translateX: 260 }, { rotateZ: '360deg' }], backgroundColor: '#007AFF' },
+const pulse = {
+  "0%": { scale: 1, opacity: 1 },
+  "50%": { scale: 1.5, opacity: 0.7 },
+  "100%": { scale: 1, opacity: 1 },
 };
 
 export default function CSSAnimations() {
@@ -24,7 +23,7 @@ export default function CSSAnimations() {
     <ThemedView style={styles.container}>
       <View style={styles.animationArea}>
         <Animated.View style={[styles.box, {
-            animationName: march, // THIS IS THE KEY
+            animationName: pulse,
             animationDuration: '2s',
             animationTimingFunction: 'ease-in-out',
             animationIterationCount: 'infinite',
@@ -68,11 +67,11 @@ const styles = StyleSheet.create({
   animationArea: {
     height: 200,
     justifyContent: 'center',
-    alignItems: 'flex-start',
+    alignItems: 'center',
   },
   box: {
-    width: 80,
-    height: 80,
-    borderRadius: 12,
+    width: 100,
+    height: 100,
+    borderRadius: 50,
   },
 });
