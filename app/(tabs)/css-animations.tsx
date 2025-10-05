@@ -1,13 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { useEffect } from 'react';
-import Animated, { 
-  useSharedValue, 
-  useAnimatedStyle, 
-  withTiming, 
-  withRepeat,
-  withSequence,
-  Easing
-} from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 
@@ -22,14 +14,9 @@ export default function CSSAnimations() {
 
   return (
     <ThemedView style={styles.container}>
+      {/* TODO: Add CSS animation properties */}
       <View style={styles.animationArea}>
-        <Animated.View style={[styles.box, {
-            animationName: pulse,
-            animationDuration: '2s',
-            animationTimingFunction: 'ease-in-out',
-            animationIterationCount: 'infinite',
-            animationDirection: 'alternate',
-        }]} />
+        <Animated.View style={[styles.box]} />
       </View>
     </ThemedView>
   );

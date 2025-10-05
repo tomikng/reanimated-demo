@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { useState } from 'react';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+// TODO: Import FadeIn and FadeOut
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 
@@ -9,10 +10,9 @@ export default function FadeAnimation() {
 
   return (
     <ThemedView style={styles.container}>
+      {/* TODO: Add entering and exiting animations */}
       {mounted && (
         <Animated.View 
-          entering={FadeIn.duration(1500)} 
-          exiting={FadeOut.duration(500)}
           onLayout={() => {
             setTimeout(() => setMounted(false), 2000);
             setTimeout(() => setMounted(true), 3000);

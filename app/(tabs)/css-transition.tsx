@@ -33,14 +33,13 @@ export default function CSSTransition() {
 
       <View style={styles.section}>
         <ThemedText style={styles.label}>With CSS Transition</ThemedText>
+        {/* TODO: Add transitionProperty and transitionDuration */}
         <Animated.View
           style={[
             styles.box,
             {
               width: isToggled ? 240 : 120,
               backgroundColor: isToggled ? '#FF3B30' : '#007AFF',
-              transitionProperty: ['width','backgroundColor'],
-              transitionDuration: '300ms',
             },
           ]}
         >

@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { useState } from 'react';
-import Animated, { SlideInLeft, SlideOutRight } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+// TODO: Import SlideInLeft and SlideOutRight
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 
@@ -9,10 +10,9 @@ export default function SlideAnimation() {
 
   return (
     <ThemedView style={styles.container}>
+      {/* TODO: Add entering and exiting animations */}
       {mounted && (
         <Animated.View 
-          entering={SlideInLeft.duration(1000)} 
-          exiting={SlideOutRight.duration(500)}
           onLayout={() => {
             setTimeout(() => setMounted(false), 1500);
             setTimeout(() => setMounted(true), 2500);

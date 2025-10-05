@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { useState } from 'react';
-import Animated, { BounceIn, BounceOut } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+// TODO: Import BounceIn and BounceOut
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 
@@ -9,10 +10,9 @@ export default function BounceAnimation() {
 
   return (
     <ThemedView style={styles.container}>
+      {/* TODO: Add entering and exiting animations */}
       {mounted && (
         <Animated.View 
-          entering={BounceIn.duration(1200)} 
-          exiting={BounceOut.duration(500)}
           onLayout={() => {
             setTimeout(() => setMounted(false), 2000);
             setTimeout(() => setMounted(true), 3000);

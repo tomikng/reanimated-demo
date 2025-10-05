@@ -1,6 +1,7 @@
 import { StyleSheet, View, TouchableOpacity } from 'react-native';
 import { useState } from 'react';
-import Animated, { LinearTransition } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+// TODO: Import LinearTransition
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 
@@ -26,10 +27,10 @@ export default function LayoutTransitions() {
       </TouchableOpacity>
 
       <View style={styles.boxContainer}>
+        {/* TODO: Add layout animation */}
         {orderedBoxes.map((box) => (
           <Animated.View
             key={box.id}
-            layout={LinearTransition}
             style={[styles.box, { backgroundColor: box.color }]}
           >
             <ThemedText style={styles.boxText}>{box.label}</ThemedText>
